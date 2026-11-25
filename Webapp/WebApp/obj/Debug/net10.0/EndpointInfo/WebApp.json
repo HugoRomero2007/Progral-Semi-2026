@@ -137,14 +137,14 @@
         }
       }
     },
-    "/api/Alumnos/{id}": {
+    "/api/Alumnos/{idalumno}": {
       "get": {
         "tags": [
           "Alumnos"
         ],
         "parameters": [
           {
-            "name": "id",
+            "name": "idalumno",
             "in": "path",
             "required": true,
             "schema": {
@@ -186,7 +186,7 @@
         ],
         "parameters": [
           {
-            "name": "id",
+            "name": "idalumno",
             "in": "path",
             "required": true,
             "schema": {
@@ -231,7 +231,7 @@
         ],
         "parameters": [
           {
-            "name": "id",
+            "name": "idalumno",
             "in": "path",
             "required": true,
             "schema": {
@@ -788,7 +788,7 @@
       "Alumno": {
         "type": "object",
         "properties": {
-          "idAlumnos": {
+          "idAlumno": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
             "type": [
               "integer",

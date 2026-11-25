@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using WebApp.Models;
 
@@ -7,23 +7,22 @@ using WebApp.Models;
 public class MateriasController : ControllerBase
 {
     private readonly MyDbContext _context;
-
     public MateriasController(MyDbContext context)
     {
         _context = context;
     }
 
-    // GET: api/Materias
+    // GET: api/Materia
     [HttpGet]
     public async Task<ActionResult<IEnumerable<Materia>>> GetMateria()
     {
-        return await _context.Materias.ToListAsync(); // Corregido a 'Materias'
+        return await _context.Materias.ToListAsync();
     }
 
     // GET: api/Materia/buscar
     [HttpGet("buscar")]
     public async Task<ActionResult<IEnumerable<Materia>>> BuscarMateria([FromQuery]
-    MateriaBusquedaParametros parametros)
+        MateriaBusquedaParametros parametros)
     {
         var consulta = _context.Materias.AsQueryable();
         if (!string.IsNullOrEmpty(parametros.buscar))
@@ -39,12 +38,11 @@ public class MateriasController : ControllerBase
         return await consulta.ToListAsync();
     }
 
-
-    // GET: api/Materias/5
+    // GET: api/Materia/5
     [HttpGet("{idmateria}")]
     public async Task<ActionResult<Materia>> GetMateria(int idmateria)
     {
-        var materia = await _context.Materias.FindAsync(idmateria); // Corregido a 'Materias'
+        var materia = await _context.Materias.FindAsync(idmateria);
 
         if (materia == null)
         {
@@ -54,11 +52,12 @@ public class MateriasController : ControllerBase
         return materia;
     }
 
-    // PUT: api/Materias/5
+    // PUT: api/Materia/5
+    // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPut("{idmateria}")]
     public async Task<IActionResult> PutMateria(int? idmateria, Materia materia)
     {
-        if (idmateria != materia.IdMateria) // Corregido a 'IdMateria'
+        if (idmateria != materia.idMateria)
         {
             return BadRequest();
         }
@@ -81,30 +80,31 @@ public class MateriasController : ControllerBase
             }
         }
 
-        return NoContent();
+        return CreatedAtAction("GetMateria", new { idmateria = materia.idMateria }, materia);
     }
 
-    // POST: api/Materias
+    // POST: api/Materia
+    // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
     [HttpPost]
     public async Task<ActionResult<Materia>> PostMateria(Materia materia)
     {
-        _context.Materias.Add(materia); // Corregido a 'Materias'
+        _context.Materias.Add(materia);
         await _context.SaveChangesAsync();
 
-        return CreatedAtAction("GetMateria", new { idmateria = materia.IdMateria }, materia); // Corregido a 'IdMateria'
+        return CreatedAtAction("GetMateria", new { idmateria = materia.idMateria }, materia);
     }
 
-    // DELETE: api/Materias/5
+    // DELETE: api/Materia/5
     [HttpDelete("{idmateria}")]
     public async Task<IActionResult> DeleteMateria(int? idmateria)
     {
-        var materia = await _context.Materias.FindAsync(idmateria); // Corregido a 'Materias'
+        var materia = await _context.Materias.FindAsync(idmateria);
         if (materia == null)
         {
             return NotFound();
         }
 
-        _context.Materias.Remove(materia); // Corregido a 'Materias'
+        _context.Materias.Remove(materia);
         await _context.SaveChangesAsync();
 
         return NoContent();
@@ -112,6 +112,6 @@ public class MateriasController : ControllerBase
 
     private bool MateriaExists(int? idmateria)
     {
-        return _context.Materias.Any(e => e.IdMateria == idmateria); // Corregido a 'Materias' e 'IdMateria'
+        return _context.Materias.Any(e => e.idMateria == idmateria);
     }
 }

@@ -1,7 +1,7 @@
 [
   {
     "ContainingType": "AlumnosController",
-    "Method": "GetAlumnos",
+    "Method": "GetAlumno",
     "RelativePath": "api/Alumnos",
     "HttpMethod": "GET",
     "IsController": true,
@@ -48,13 +48,13 @@
   {
     "ContainingType": "AlumnosController",
     "Method": "GetAlumno",
-    "RelativePath": "api/Alumnos/{id}",
+    "RelativePath": "api/Alumnos/{idalumno}",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
     "Parameters": [
       {
-        "Name": "id",
+        "Name": "idalumno",
         "Type": "System.Int32",
         "IsRequired": true
       }
@@ -74,14 +74,14 @@
   {
     "ContainingType": "AlumnosController",
     "Method": "PutAlumno",
-    "RelativePath": "api/Alumnos/{id}",
+    "RelativePath": "api/Alumnos/{idalumno}",
     "HttpMethod": "PUT",
     "IsController": true,
     "Order": 0,
     "Parameters": [
       {
-        "Name": "id",
-        "Type": "System.Int32",
+        "Name": "idalumno",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
         "IsRequired": true
       },
       {
@@ -95,14 +95,14 @@
   {
     "ContainingType": "AlumnosController",
     "Method": "DeleteAlumno",
-    "RelativePath": "api/Alumnos/{id}",
+    "RelativePath": "api/Alumnos/{idalumno}",
     "HttpMethod": "DELETE",
     "IsController": true,
     "Order": 0,
     "Parameters": [
       {
-        "Name": "id",
-        "Type": "System.Int32",
+        "Name": "idalumno",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
         "IsRequired": true
       }
     ],
