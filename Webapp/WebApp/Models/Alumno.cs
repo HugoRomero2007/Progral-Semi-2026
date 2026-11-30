@@ -3,6 +3,9 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace WebApp.Models
 {
+    //UI = Interfaz de Usuario => parte visible
+    //UX = Experiencia de Usuario, intuitivo, facil y rapido
+
     [Table("alumnos")]
     public class Alumno
     {
@@ -15,5 +18,7 @@ namespace WebApp.Models
         public string direccion { get; set; }
         public string? telefono { get; set; }
         public string? email { get; set; }
+        //Relacion con la tabla matricula
+        public ICollection<Matricula> Matriculas { get; set; }
     }
 }
