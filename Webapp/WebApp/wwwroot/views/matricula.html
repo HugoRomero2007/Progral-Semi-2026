@@ -12,7 +12,7 @@
         <div class="card-body">
             <div class="row p-1">
                 <div class="col-3 col-md-2">ALUMNO</div>
-                <div class="col-9 col-md-4">
+                <div class="col-8 col-md-4">
                     <input list="dlsAlumnos" required autocomplete="off" type="text" class="form-control" id="txtAlumnoMatricula" name="txtAlumnoMatricula" />
                     <datalist id="dlsAlumnos"></datalist>
                 </div>
@@ -50,82 +50,82 @@
 </form>
 <script>
 var accion = 'nuevo',
-    idMatricula = 0;
+        idMatricula = 0;
 frmMatricula.addEventListener('submit', e => {
-    e.preventDefault();
-    guardarMatricula();
+        e.preventDefault();
+        guardarMatricula();
 });
 frmMatricula.addEventListener('reset', e => {
-    e.preventDefault();
-    nuevoMatricula();
+        e.preventDefault();
+        nuevoMatricula();
 });
 mostrarAlumnosMatricula();
 mostrarPeriodosMatricula();
 async function mostrarAlumnosMatricula() {
-    let alumnos = await obtenerDatos('', 'Alumnos'),
-        filas = '';
-    alumnos.forEach(alumno => {
-        filas += `<option data-idalumno="${alumno.idAlumno}" value="${alumno.nombre.trim()}"></option>`;
-    });
-    dlsAlumnos.innerHTML = filas;
+        let alumnos = await obtenerDatos('', 'Alumnos'),
+            filas = '';
+        alumnos.forEach(alumno => {
+            filas += `<option data-idalumno="${alumno.idAlumno}" value="${alumno.nombre.trim()}"></option>`;
+        });
+        dlsAlumnos.innerHTML = filas;
 }
 async function mostrarPeriodosMatricula() {
-    let periodos = await obtenerDatos('', 'Periodos'),
-        filas = '';
-    periodos.forEach(periodo => {
-        filas += `<option data-idalumno="${periodo.idPeriodo}" value="${periodo.periodo.trim()}"></option>`;
-    });
-    dlsPeriodos.innerHTML = filas;
+        let periodos = await obtenerDatos('', 'Periodos'),
+            filas = '';
+        periodos.forEach(periodo => {
+            filas += `<option data-idperiodo="${periodo.idPeriodo}" value="${periodo.periodo.trim()}"></option>`;
+        });
+        dlsPeriodos.innerHTML = filas;
 }
 async function guardarMatricula() {
-    let datos = {
-        idAlumno: obtenerIdForaneo('Alumno'),
-        idPeriodo: obtenerIdForaneo('Periodo'),
-        fecha: txtFechaMatricula.value
-    },
-        url = 'https://localhost:44312/api/Matriculas',
-        method = 'POST';
-    if (datos.idAlumno <= 0) {
-        alertify.error("Por favor seleccione un alumno a matricular");
-        return;
-    }
-    if (datos.idPeriodo <= 0) {
-        alertify.error("Por favor seleccione un periodo");
-        return;
-    }
-    if (accion == 'modificar') {
-        method = 'PUT';
-        url = `https://localhost:44312/api/Matriculas/${idMatricula}`;
-        datos.idMatricula = idMatricula;
-    }
-    const respuesta = await fetch(url, {
-        method,
-        headers: { "Content-Type": "application/json" },
-        body:JSON.stringify(datos)
-    }), matricula = await respuesta.json();
-    if ((matricula?.idMatricula || 0) > 0) {
-        nuevoMatricula();
-        listarMatriculas(txtBuscarMatricula.value || '');
-    }
+        let datos = {
+            idAlumno: obtenerIdForaneo('Alumno'),
+            idPeriodo: obtenerIdForaneo('Periodo'),
+            fecha: txtFechaMatricula.value
+        },
+            url = 'https://localhost:44312/api/Matriculas',
+            method = 'POST';
+        if (datos.idAlumno <= 0) {
+            alertify.error("Por favor seleccione un alumno a matricular");
+            return;
+        }
+        if (datos.idPeriodo <= 0) {
+            alertify.error("Por favor seleccione un periodo");
+            return;
+        }
+        if (accion == 'modificar') {
+            method = 'PUT';
+            url = `https://localhost:44312/api/Matriculas/${idMatricula}`;
+            datos.idMatricula = idMatricula;
+        }
+        const respuesta = await fetch(url, {
+            method,
+            headers: { "Content-Type": "application/json" },
+            body:JSON.stringify(datos)
+        }), matricula = await respuesta.json();
+        if ((matricula?.idMatricula || 0) > 0) {
+            nuevoMatricula();
+            listarMatriculas(txtBuscarMatricula.value || '');
+        }
 }
 function obtenerIdForaneo(tabla = 'Alumno') {
-    let $options = $(`#dls${tabla}s`);
-    if ($options.legth == 0) return 0;
-    const foraneoSeleccionado = Array.from($options[0].options).find(option => option.value.trim() === $(`#txt${tabla}Matricula`).val().trim());
-    return foraneoSeleccionado?.dataset[`id$${tabla.toLowerCase()}`] || 0;
+        let $options = $(`#dls${tabla}s`);
+        if ($options.legth == 0) return 0;
+        const foraneoSeleccionado = Array.from($options[0].options).find(option => option.value.trim() === $(`#txt${tabla}Matricula`).val().trim());
+        return foraneoSeleccionado?.dataset[`id${tabla.toLowerCase()}`] || 0;
 }
 function nuevoMatricula() {
-    accion = "nuevo";
-    idMatricula = 0;
-    txtAlumnoMatricula.value = "";
-    txtPeriodoMatricula.value = "";
-    txtFechaMatricula.value = "";
+        accion = "nuevo";
+        idMatricula = 0;
+        txtAlumnoMatricula.value = "";
+        txtPeriodoMatricula.value = "";
+        txtFechaMatricula.value = "";
 }
 function modificarMatricula(matricula) {
-    accion = "modificar";
-    idMatricula = matricula.idMatricula;
-    txtAlumnoMatricula.value = matricula.alumno.nombre.trim();
-    txtPeriodoMatricula.value = matricula.periodo.periodo.trim();
-    txtFechaMatricula.value = matricula.fecha;
+        accion = "modificar";
+        idMatricula = matricula.idMatricula;
+        txtAlumnoMatricula.value = matricula.alumno.nombre.trim();
+        txtPeriodoMatricula.value = matricula.periodo.periodo.trim();
+        txtFechaMatricula.value = matricula.fecha;
 }
 </script>

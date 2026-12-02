@@ -4,6 +4,7 @@ wwwroot\views\app.js
 wwwroot\views\busqueda_alumno.html
 wwwroot\views\busqueda_docente.html
 wwwroot\views\busqueda_materia.html
+wwwroot\views\busqueda_matricula.html
 wwwroot\views\docente.html
 wwwroot\views\index.html
 wwwroot\views\materia.html
@@ -13,6 +14,7 @@ C:\Users\alexy\Desktop\Programacion I\Webapp\WebApp\wwwroot\views\app.js
 C:\Users\alexy\Desktop\Programacion I\Webapp\WebApp\wwwroot\views\busqueda_alumno.html
 C:\Users\alexy\Desktop\Programacion I\Webapp\WebApp\wwwroot\views\busqueda_docente.html
 C:\Users\alexy\Desktop\Programacion I\Webapp\WebApp\wwwroot\views\busqueda_materia.html
+C:\Users\alexy\Desktop\Programacion I\Webapp\WebApp\wwwroot\views\busqueda_matricula.html
 C:\Users\alexy\Desktop\Programacion I\Webapp\WebApp\wwwroot\views\docente.html
 C:\Users\alexy\Desktop\Programacion I\Webapp\WebApp\wwwroot\views\index.html
 C:\Users\alexy\Desktop\Programacion I\Webapp\WebApp\wwwroot\views\materia.html
